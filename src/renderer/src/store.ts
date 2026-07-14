@@ -108,7 +108,11 @@ export const useStore = create<BatonStore>((set, get) => {
         streams[sessionId] = { ...s, approval: { requestId: e.requestId, command: e.command } }
         break
       case 'model-switch':
-        streams[sessionId] = { ...s, switchNote: `Handed off: ${e.from} → ${e.to}`, text: s.text + '\n\n' }
+        streams[sessionId] = {
+          ...s,
+          switchNote: `Handed off: ${e.from} → ${e.to} (${e.reason.slice(0, 180)})`,
+          text: s.text + '\n\n'
+        }
         break
       case 'run-end':
         streams[sessionId] = emptyStream()

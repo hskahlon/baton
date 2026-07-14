@@ -984,10 +984,11 @@ select {
   font-size: 13px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
   z-index: 100;
-  max-width: 80vw;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: min(560px, 80vw);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+  border-radius: 14px;
 }
 
 ::-webkit-scrollbar {

@@ -124,6 +124,7 @@ export interface BatonApi {
   vault: {
     setKey(providerKey: string, key: string): Promise<string[]>
     listConfigured(): Promise<string[]>
+    testProvider(providerKey: string): Promise<{ ok: boolean; error?: string; model?: string }>
   }
   sessions: {
     list(): Promise<SessionSummary[]>

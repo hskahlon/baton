@@ -8,6 +8,7 @@ import * as skills from './skills/store'
 import * as taskStore from './tasks/store'
 import { startRunner, stopRunner, runnerRunning } from './tasks/runner'
 import { sendChat, stopRun, respondApproval } from './agent/chat'
+import { testProviderKey } from './providers'
 import { generateHandoff } from './agent/handoff'
 import { slackTest } from './slack'
 
@@ -17,6 +18,7 @@ export function registerIpc(): void {
 
   ipcMain.handle('vault:setKey', (_e, providerKey: string, key: string) => vault.setKey(providerKey, key))
   ipcMain.handle('vault:list', () => vault.listConfigured())
+  ipcMain.handle('vault:test', (_e, providerKey: string) => testProviderKey(providerKey))
 
   ipcMain.handle('sessions:list', () => sessions.listSessions())
   ipcMain.handle('sessions:create', () => sessions.createSession())

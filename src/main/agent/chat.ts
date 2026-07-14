@@ -28,6 +28,13 @@ export function stopRun(sessionId: string): void {
 /** Build the model chain: session model first, then the fallback chain (usable models only). */
 export function buildChain(startModelId: string): ModelConfig[] {
   const settings = getSettings()
+  const start = modelById(startModelId)
+  if (!start) throw new Error(`Unknown model "${startModelId}" — pick a model in the chat header.`)
+  if (!modelIsUsable(start)) {
+    throw new Error(
+      `${start.label} has no API key saved (provider "${start.providerKey}"). Add one in Settings or pick a different model.`
+    )
+  }
   const ids = [startModelId, ...settings.fallbackChain.filter((id) => id !== startModelId)]
   const chain = ids
     .map((id) => modelById(id))
@@ -121,7 +128,12 @@ export async function sendChat(sessionId: string, text: string, attachments: str
       model: modelById(result.modelId)?.label ?? result.modelId,
       trace: result.trace,
       note: result.switches.length
-        ? result.switches.map((s) => `Handed off ${s.from} → ${s.to}`).join('; ')
+        ? result.switches
+            .map(
+              (s) =>
+                `Handed off ${modelById(s.from)?.label ?? s.from} → ${modelById(s.to)?.label ?? s.to} — ${s.reason.slice(0, 200)}`
+            )
+            .join('; ')
         : undefined
     })
     if (result.modelId !== session.modelId) {

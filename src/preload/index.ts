@@ -8,7 +8,8 @@ const api: BatonApi = {
   },
   vault: {
     setKey: (providerKey, key) => ipcRenderer.invoke('vault:setKey', providerKey, key),
-    listConfigured: () => ipcRenderer.invoke('vault:list')
+    listConfigured: () => ipcRenderer.invoke('vault:list'),
+    testProvider: (providerKey) => ipcRenderer.invoke('vault:test', providerKey)
   },
   sessions: {
     list: () => ipcRenderer.invoke('sessions:list'),

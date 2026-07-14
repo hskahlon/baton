@@ -49,6 +49,22 @@ export default function SettingsView(): React.JSX.Element {
               >
                 Save
               </button>
+              <button
+                className="btn"
+                disabled={!configuredProviders.includes(p)}
+                title="Send a tiny test request to verify this key works"
+                onClick={async () => {
+                  showToast(`Testing ${PROVIDER_LABELS[p] ?? p}…`)
+                  const res = await window.baton.vault.testProvider(p)
+                  showToast(
+                    res.ok
+                      ? `✓ ${res.model} responded — this key works`
+                      : `✗ ${res.model ?? p} failed: ${res.error}`
+                  )
+                }}
+              >
+                Test
+              </button>
             </div>
           ))}
       </section>
