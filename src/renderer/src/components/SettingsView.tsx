@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useStore } from '../store'
 
 const PROVIDER_LABELS: Record<string, string> = {
-  anthropic: 'Anthropic (Claude)',
-  openai: 'OpenAI (GPT)',
-  google: 'Google (Gemini)',
+  anthropic: 'Anthropic',
+  openai: 'OpenAI',
+  google: 'Google',
   openrouter: 'OpenRouter',
   ollama: 'Ollama (local — no key needed)'
 }

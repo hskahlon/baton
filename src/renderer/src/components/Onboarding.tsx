@@ -26,9 +26,9 @@ export default function Onboarding(): React.JSX.Element {
           </p>
           <div className="key-row">
             <select value={provider} onChange={(e) => setProvider(e.target.value)}>
-              <option value="anthropic">Anthropic (Claude)</option>
-              <option value="openai">OpenAI (GPT)</option>
-              <option value="google">Google (Gemini)</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="openai">OpenAI</option>
+              <option value="google">Google</option>
               <option value="openrouter">OpenRouter</option>
             </select>
             <input

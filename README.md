@@ -2,21 +2,21 @@
 
 **The model-agnostic AI workbench for your Mac. Pass work between models like a relay team.**
 
-Claude-style agentic power, without the terminal and without the lock-in. Baton is a native-feeling
-Mac app where *any* model — Claude, GPT, Gemini, OpenRouter, or a local Ollama model — can chat with
-you, work on your documents, and autonomously grind through a task queue inside a folder you choose
-(and nowhere else).
+Agentic AI power without the terminal — and without the lock-in. Baton is a native-feeling Mac app
+where *any* model — from Anthropic, OpenAI, Google, OpenRouter, or a local Ollama install — can chat
+with you, work on your documents, and autonomously grind through a task queue inside a folder you
+choose (and nowhere else).
 
-> Why "Baton"? Because the killer feature is the handoff. When your Claude credits run out at 1am,
-> Baton writes a continuation brief and passes the baton to the next model in your chain — mid-task,
-> without losing state. Relay racing for AI.
+> Why "Baton"? Because the killer feature is the handoff. When your current model's credits run out
+> at 1am, Baton writes a continuation brief and passes the baton to the next model in your chain —
+> mid-task, without losing state. Relay racing for AI.
 
 ---
 
 ## Features
 
-- **Bring any model.** Anthropic, OpenAI, Google Gemini, OpenRouter, and local Ollama out of the box;
-  any OpenAI-compatible endpoint with one config entry. Switch models per-chat, mid-conversation.
+- **Bring any model.** Anthropic, OpenAI, Google, OpenRouter, and local Ollama out of the box; any
+  OpenAI-compatible endpoint with one config entry. Switch models per-chat, mid-conversation.
 - **Keys run out? Keep running.** Configure a fallback chain. On a credit/auth failure Baton injects a
   handoff brief and continues the same conversation on the next model. You can also export a
   `handoff-*.md` brief manually and resume anywhere — even in a different tool.
@@ -45,8 +45,8 @@ npm install
 npm run dev        # launches the app
 ```
 
-First run: paste an API key (stored encrypted via the macOS keychain — it never touches the renderer
-or leaves your machine), optionally attach a folder, and go.
+First run: paste an API key from any supported provider (stored encrypted via the macOS keychain — it
+never touches the renderer or leaves your machine), optionally attach a folder, and go.
 
 ```bash
 npm run build      # production build
@@ -69,7 +69,7 @@ npm run typecheck  # strict TS across main + renderer
 flowchart LR
   UI[React renderer<br/>chat · tasks · skills] -- IPC --> Main
   subgraph Main [Electron main process]
-    Agent[Agent loop] --> Providers[Provider layer<br/>Anthropic · OpenAI-compat]
+    Agent[Agent loop] --> Providers[Provider layer<br/>native + OpenAI-compatible]
     Agent --> Tools[Sandboxed tools<br/>files · shell · docs]
     Runner[Task runner<br/>worktree · PR · auto-review] --> Agent
     Sessions[(Session trees<br/>branch/undo)]
@@ -84,11 +84,9 @@ Branching is creating a head; undo is moving one. That's why nothing is ever des
 
 ## Roadmap
 
-- Two-way Slack (reply to a task thread to steer the agent) via Socket Mode
-- Packaged, signed `.dmg` (electron-builder)
-- MCP server support for third-party tools
-- Model catalog editor UI + usage/cost meters per provider
-- Worktree cleanup & task re-run buttons
+The path to a sellable 1.0 lives in [ROADMAP.md](ROADMAP.md), broken into fully-specified GitHub
+issues that any contributor — human or AI agent — can pick up. Agents should start with
+[AGENTS.md](AGENTS.md).
 
 ## License
 
