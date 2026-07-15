@@ -86,7 +86,14 @@ body {
 }
 
 .boot-logo {
-  font-size: 42px;
+  font-size: 44px;
+  width: 76px;
+  height: 76px;
+  line-height: 76px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #007aff, #5856d6);
+  color: #fff;
 }
 
 .onboarding {

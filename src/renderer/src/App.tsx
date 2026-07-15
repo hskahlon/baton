@@ -18,7 +18,7 @@ export default function App(): React.JSX.Element {
   if (!ready || !settings) {
     return (
       <div className="boot">
-        <div className="boot-logo">🏃‍♂️</div>
+        <div className="boot-logo">⌘</div>
         <div>Starting Baton…</div>
       </div>
     )
