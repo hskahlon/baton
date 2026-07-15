@@ -1,6 +1,14 @@
-import { app, BrowserWindow, shell } from 'electron'
+import { app, BrowserWindow, nativeImage, shell } from 'electron'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { registerIpc } from './ipc'
+
+function setDevDockIcon(): void {
+  if (process.platform !== 'darwin' || !app.dock) return
+  const iconPath = path.join(app.getAppPath(), 'build/icon.png')
+  if (!existsSync(iconPath)) return
+  app.dock.setIcon(nativeImage.createFromPath(iconPath))
+}
 
 function createWindow(): BrowserWindow {
   const win = new BrowserWindow({
@@ -30,6 +38,7 @@ function createWindow(): BrowserWindow {
 }
 
 app.whenReady().then(() => {
+  setDevDockIcon()
   registerIpc()
   createWindow()
   app.on('activate', () => {

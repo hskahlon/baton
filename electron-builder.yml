@@ -1,0 +1,9 @@
+appId: com.baton.app
+productName: Baton
+directories:
+  buildResources: build
+files:
+  - out/**/*
+mac:
+  icon: build/icon.icns
+  category: public.app-category.developer-tools
